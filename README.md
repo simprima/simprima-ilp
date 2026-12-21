@@ -1,2 +1,2 @@
-# pkm-hr
-SIMPRIMA PKM HR
+# simprima-ilp
+SIMPRIMA ILP
