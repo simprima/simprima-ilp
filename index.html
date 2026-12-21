@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SIMPRIMA — Sistem Informasi Manajemen Puskesmas Integrasi Layanan Primer</title>
   <meta name="description" content="SIMPRIMA: Sistem Informasi Manajemen Puskesmas Integrasi Layanan Primer" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -14,24 +14,34 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
-      height: 100dvh;
       overflow: hidden;
-      background-color: #065f46;
+      background-color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+    #frame-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #f8fafc;
+    }
     #app-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      margin: 0;
+      padding: 0;
       display: block;
       background: #f8fafc;
-      margin-top: 0;
-    }
-    #app-frame.hide-gas-banner {
-      margin-top: -26px;
-      height: calc(100% + 26px);
     }
     #loader {
       position: fixed;
@@ -117,7 +127,9 @@
     </div>
   </div>
 
-  <iframe id="app-frame" allow="camera; microphone; geolocation; clipboard-write; fullscreen" allowfullscreen></iframe>
+  <div id="frame-wrap">
+    <iframe id="app-frame" allow="camera; microphone; geolocation; clipboard-write; fullscreen" allowfullscreen></iframe>
+  </div>
 
   <script>
     (function () {
@@ -127,15 +139,12 @@
        * - JANGAN unggah Code.gs, Index.html utama, atau MASTER_LICENSE_SECRET ke GitHub.
        * - Setiap ada pembeli baru: cukup tambah 1 baris di PUSKESMAS_ROUTES -> Commit changes.
        *   Cloudflare Pages otomatis melakukan deploy ulang dalam beberapa detik.
-       *
-       * Format routing yang didukung:
-       * 1. Subdomain (direkomendasikan): 'pkm-harapan.simprima.id': 'https://script.google.com/macros/s/.../exec'
-       * 2. Query parameter (?pkm=...)  : 'harapan': 'https://script.google.com/macros/s/.../exec'
        */
 
-      // true  = sembunyikan bar abu-abu Google Apps Script (akun Gmail gratis)
-      // false = gunakan jika seluruh klien memakai Google Workspace berbayar
-      var HIDE_GAS_BANNER = true;
+      // Potong tinggi bar abu-abu Google Apps Script di paling atas (dalam piksel):
+      //   0  = tampil penuh 100% tanpa memotong header (paling aman di semua perangkat & Workspace)
+      //   26 = jika akun Gmail gratis memunculkan bar peringatan tipis di atas
+      var BANNER_OFFSET_PX = 0;
 
       var PUSKESMAS_ROUTES = {
         'default': 'https://script.google.com/macros/s/AKfycbx8icMe97fHnpodl-_tgI7NpM_pVWcbvKHz4u3RifOar38mOXXcb_Qh_5DI0--Jz_E/exec'
@@ -162,7 +171,10 @@
       var finalUrl = qs ? (targetBase + (targetBase.indexOf('?') === -1 ? '?' : '&') + qs) : targetBase;
 
       var frame = document.getElementById('app-frame');
-      if (HIDE_GAS_BANNER) frame.classList.add('hide-gas-banner');
+      if (BANNER_OFFSET_PX > 0) {
+        frame.style.top = '-' + BANNER_OFFSET_PX + 'px';
+        frame.style.height = 'calc(100% + ' + BANNER_OFFSET_PX + 'px)';
+      }
 
       var loader = document.getElementById('loader');
       frame.onload = function () {
