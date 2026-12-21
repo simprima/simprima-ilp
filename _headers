@@ -1,0 +1,6 @@
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self "https://script.google.com" "https://*.googleusercontent.com"), microphone=(self "https://script.google.com" "https://*.googleusercontent.com"), geolocation=(self "https://script.google.com" "https://*.googleusercontent.com"), clipboard-write=(self "https://script.google.com" "https://*.googleusercontent.com"), fullscreen=(self "https://script.google.com" "https://*.googleusercontent.com")
+  Cache-Control: no-cache, must-revalidate

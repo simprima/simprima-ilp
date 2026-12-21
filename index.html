@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SIMPRIMA — Sistem Informasi Manajemen Puskesmas Integrasi Layanan Primer</title>
   <meta name="description" content="SIMPRIMA: Sistem Informasi Manajemen Puskesmas Integrasi Layanan Primer" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#0f766e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -111,8 +112,8 @@
   <div id="setup-notice">
     <div class="card">
       <h1>Konfigurasi URL Web App Diperlukan</h1>
-      <p>Buka file <code>index.html</code> ini dan ganti nilai <code>PASTE_URL_WEB_APP_GAS_DISINI</code> pada bagian <code>PUSKESMAS_ROUTES</code> dengan URL deployment Google Apps Script (<code>https://script.google.com/macros/s/.../exec</code>) milik Puskesmas.</p>
-      <p>Setelah itu, unggah ke Cloudflare Pages, Vercel, atau GitHub Pages dengan domain/subdomain pilihan Anda.</p>
+      <p>Edit file <code>index.html</code> di repositori GitHub Anda, lalu isi URL deployment Google Apps Script (<code>https://script.google.com/macros/s/.../exec</code>) pada bagian <code>PUSKESMAS_ROUTES</code>.</p>
+      <p>Setelah melakukan <strong>Commit changes</strong>, Cloudflare Pages akan otomatis melakukan deploy ulang.</p>
     </div>
   </div>
 
@@ -121,21 +122,27 @@
   <script>
     (function () {
       /**
-       * PANDUAN KONFIGURASI MULTI-PUSKESMAS:
-       * 1. Untuk 1 domain utama (mis. app.simprima.id), isi bagian 'default'.
-       * 2. Untuk banyak klien dalam 1 hosting:
-       *    - Via subdomain: 'pkm-harapan.simprima.id': 'https://script.google.com/macros/s/.../exec'
-       *    - Via parameter ?pkm=harapan: 'harapan': 'https://script.google.com/macros/s/.../exec'
+       * WORKFLOW GITHUB -> CLOUDFLARE PAGES (MULTI-KLIEN)
+       * - Hanya simpan file wrapper ini (+ _headers, _redirects, robots.txt) di GitHub.
+       * - JANGAN unggah Code.gs, Index.html utama, atau MASTER_LICENSE_SECRET ke GitHub.
+       * - Setiap ada pembeli baru: cukup tambah 1 baris di PUSKESMAS_ROUTES -> Commit changes.
+       *   Cloudflare Pages otomatis melakukan deploy ulang dalam beberapa detik.
+       *
+       * Format routing yang didukung:
+       * 1. Subdomain (direkomendasikan): 'pkm-harapan.simprima.id': 'https://script.google.com/macros/s/.../exec'
+       * 2. Query parameter (?pkm=...)  : 'harapan': 'https://script.google.com/macros/s/.../exec'
        */
-      // Set ke true untuk menyembunyikan bar abu-abu Google Apps Script di paling atas (akun Gmail gratis)
-      // Set ke false jika menggunakan akun Google Workspace berbayar (yang tidak punya bar abu-abu)
-      var HIDE_GAS_BANNER = false;
+
+      // true  = sembunyikan bar abu-abu Google Apps Script (akun Gmail gratis)
+      // false = gunakan jika seluruh klien memakai Google Workspace berbayar
+      var HIDE_GAS_BANNER = true;
 
       var PUSKESMAS_ROUTES = {
-        'default': 'https://script.google.com/macros/s/AKfycbxqyRgYw5H29zzQxBAhHINz0phzfeCW1008HFMlen17oEZfl6qqWLk3Bjwpm_ZUkDM/exec'
-        // Contoh multi-klien:
-        // 'pkm-harapan.simprima.id': 'https://script.google.com/macros/s/AKfycb.../exec',
-        // 'harapan': 'https://script.google.com/macros/s/AKfycb.../exec'
+        'default': 'https://script.google.com/macros/s/AKfycbx8icMe97fHnpodl-_tgI7NpM_pVWcbvKHz4u3RifOar38mOXXcb_Qh_5DI0--Jz_E/exec'
+        // Contoh tambah pembeli baru (hapus tanda // di depan baris):
+        // , 'pkm-harapan.simprima.id': 'https://script.google.com/macros/s/AKfycb_HARAPAN/exec'
+        // , 'pkm-bintang.simprima.id': 'https://script.google.com/macros/s/AKfycb_BINTANG/exec'
+        // , 'harapan': 'https://script.google.com/macros/s/AKfycb_HARAPAN/exec'
       };
 
       var params = new URLSearchParams(window.location.search);
@@ -156,6 +163,7 @@
 
       var frame = document.getElementById('app-frame');
       if (HIDE_GAS_BANNER) frame.classList.add('hide-gas-banner');
+
       var loader = document.getElementById('loader');
       frame.onload = function () {
         loader.classList.add('hidden');
