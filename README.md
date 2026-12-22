@@ -1,2 +1,2 @@
-# simprima-ilp
-SIMPRIMA ILP
+# simprima
+SIMPRIMA
